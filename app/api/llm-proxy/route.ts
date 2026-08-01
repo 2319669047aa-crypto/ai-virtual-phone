@@ -3,7 +3,6 @@
 // 浏览器把目标 URL + 请求头 + 请求体发到这里，由服务端转发并流式返回结果。
 import { NextRequest, NextResponse } from "next/server";
 
-export const runtime = "edge";
 
 
 /** SSRF 防线：禁止代理访问本机/内网/云元数据地址 */

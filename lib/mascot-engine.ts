@@ -13,6 +13,7 @@ import {
     MASCOT_TOOL_PACKAGES,
 } from "./mascot-tools";
 import { parseToolFetches, parseToolCalls, findToolCallEnd, type ToolCall, type ToolFetch } from "./tool-executor";
+import { llmFetch } from "./api-helpers";
 import {
     nativeToolProtocolForConfig,
     buildProviderRequest,
@@ -418,7 +419,7 @@ async function streamMascotProviderRequest(
     let reasoning = "";
 
     try {
-        const response = await fetch(request.url, {
+        const response = await llmFetch(request.url, {
             method: "POST",
             headers: request.headers,
             body: JSON.stringify(request.body),
@@ -565,7 +566,7 @@ async function callMascotText(
         await options?.callbacks?.onStreamFallback?.(formatErrorMessage(streamError));
 
         const request = buildProviderRequest(apiConfig, null, messages);
-        const response = await fetch(request.url, {
+        const response = await llmFetch(request.url, {
             method: "POST",
             headers: request.headers,
             body: JSON.stringify(request.body),
@@ -648,7 +649,7 @@ async function callMascotNative(
             await options?.callbacks?.onStreamFallback?.(formatErrorMessage(streamError));
 
             const fallbackRequest = buildProviderRequest(apiConfig, null, messages, { tools });
-            const response = await fetch(fallbackRequest.url, {
+            const response = await llmFetch(fallbackRequest.url, {
                 method: "POST",
                 headers: fallbackRequest.headers,
                 body: JSON.stringify(fallbackRequest.body),

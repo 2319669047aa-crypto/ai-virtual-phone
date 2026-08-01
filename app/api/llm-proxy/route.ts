@@ -4,7 +4,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "edge";
-export const maxDuration = 30;
+
 
 /** SSRF 防线：禁止代理访问本机/内网/云元数据地址 */
 function blockedReason(rawUrl: string): string | null {

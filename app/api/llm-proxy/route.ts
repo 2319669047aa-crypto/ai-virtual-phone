@@ -3,8 +3,8 @@
 // 浏览器把目标 URL + 请求头 + 请求体发到这里，由服务端转发并流式返回结果。
 import { NextRequest, NextResponse } from "next/server";
 
-// Vercel 最长函数执行时间（秒），覆盖大部分长对话场景
-export const maxDuration = 300;
+export const runtime = "edge";
+export const maxDuration = 30;
 
 /** SSRF 防线：禁止代理访问本机/内网/云元数据地址 */
 function blockedReason(rawUrl: string): string | null {
